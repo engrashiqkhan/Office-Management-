@@ -25,6 +25,7 @@ import {
 } from 'lucide-react';
 import { apiRequest } from '../lib/api';
 import { formatBytes, formatDateDMY } from '../lib/dateUtils';
+import { AppUpdatePanel } from '../components/AppUpdatePanel';
 import {
   getGmailSessionState,
   signInWithGmailOAuth,
@@ -90,6 +91,7 @@ interface SettingsViewProps {
     description: string,
     action: (password: string) => Promise<void>
   ) => void;
+  onOpenDocumentsAudit?: () => void;
   onRefresh: () => Promise<void>;
 }
 
@@ -101,6 +103,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
   initialGmailError,
   onClearGmailError,
   onRequirePassword,
+  onOpenDocumentsAudit,
   onRefresh,
 }) => {
   const t = useT(lang);
@@ -331,7 +334,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
     { id: 'mobile_security', label: t.settings.subMenus.mobileSecurity, icon: ShieldCheck },
     { id: 'holidays', label: t.settings.subMenus.holidays, icon: Calendar },
     { id: 'legal_dictionary', label: t.settings.subMenus.legalDictionary, icon: Scale },
-    { id: 'about', label: t.settings.subMenus.about, icon: Info },
+    { id: 'about', label: lang === 'bn' ? 'আপডেট ও অ্যাবাউট' : 'Updates & About', icon: Info },
   ];
 
   const KIND_LABELS: Record<LegalSuggestionKind, string> = {
@@ -1420,31 +1423,44 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
         </div>
       )}
 
-      {/* 7. ABOUT */}
+      {/* 7. UPDATES & ABOUT */}
       {currentTab === 'about' && (
-        <div className="rounded-xl border border-slate-200 bg-white p-5 space-y-3">
-          <div className="flex items-center gap-2 border-b border-slate-100 pb-3">
-            <Info className="h-4 w-4 text-blue-700" />
-            <h2 className="text-sm font-semibold text-slate-900">{t.settings.aboutTitle}</h2>
-          </div>
-          <div className="space-y-2 text-xs text-slate-700">
-            <p className="text-base font-semibold text-slate-900">{t.appName}</p>
-            <p className="font-semibold text-blue-800">{t.developerCredit}</p>
-            <p className="leading-relaxed text-slate-600">
-              Built as a dedicated laptop workspace for multi-disciplinary consultancy, engineering, tax/compliance, and
-              legal execution teams in Bangladesh. Features one-click Gmail &amp; WhatsApp Desktop/Web messaging,
-              AI-assisted OCR and legal drafting (with Word export), safe Google Drive snapshot synchronization &amp;
-              recovery, bilingual US English &amp; Pure Bangla UI, A4/Legal print-safe PDF optimization, and
-              password-protected audit governance.
-            </p>
-            <div className="mt-3 rounded-lg border border-amber-200 bg-amber-50/70 p-3.5 space-y-1">
-              <div className="text-xs font-bold text-amber-950">
-                {lang === 'bn' ? 'ভার্সন ২.০ রোডম্যাপ (চলমান)' : 'Version 2.0 Roadmap (In Progress)'}
+        <div className="space-y-4">
+          <AppUpdatePanel />
+          {onOpenDocumentsAudit && (
+            <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-slate-200 bg-white px-4 py-3">
+              <div>
+                <div className="text-xs font-semibold text-slate-900">
+                  {lang === 'bn' ? 'ডকুমেন্টস ও অডিট লগ' : 'Documents & Audit Logs'}
+                </div>
+                <div className="text-[11px] text-slate-500">
+                  {lang === 'bn'
+                    ? 'সকল ফাইল, সার্চ ও অ্যাক্টিভিটি অডিট লগ এখানে দেখুন।'
+                    : 'Browse all archived files, document optimization records, and audit logs.'}
+                </div>
               </div>
-              <p className="text-xs text-amber-900 leading-relaxed">
-                {lang === 'bn'
-                  ? 'ভার্সন ২.০-এ Solar Project-এর ওপর বড় আপডেট আসছে — বিস্তারিত CAPEX/OPEX ট্র্যাকিং, সাইট, টেকনিক্যাল ও ফিনান্সিয়াল ম্যানেজমেন্ট সহ (কাজ চলমান)।'
-                  : 'Version 2.0 will introduce a major Solar Project upgrade (comprehensive CAPEX/OPEX workflows, site engineering, technical specs, and financial tracking) — currently in progress.'}
+              <button
+                type="button"
+                onClick={onOpenDocumentsAudit}
+                className="rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs font-semibold text-slate-800 hover:bg-slate-50"
+              >
+                {lang === 'bn' ? 'ডকুমেন্টস ও অডিট খুলুন' : 'Open Documents & Audit'}
+              </button>
+            </div>
+          )}
+          <div className="rounded-xl border border-slate-200 bg-white p-5 space-y-3">
+            <div className="flex items-center gap-2 border-b border-slate-100 pb-3">
+              <Info className="h-4 w-4 text-blue-700" />
+              <h2 className="text-sm font-semibold text-slate-900">{t.settings.aboutTitle}</h2>
+            </div>
+            <div className="space-y-2 text-xs text-slate-700">
+              <p className="text-base font-semibold text-slate-900">{t.appName}</p>
+              <p className="font-semibold text-blue-800">{t.developerCredit}</p>
+              <p className="leading-relaxed text-slate-600">
+                Built as a dedicated laptop workspace for multi-disciplinary consultancy, engineering, tax/compliance, and
+                legal execution teams in Bangladesh. Includes Solar Hub (OPEX/CAPEX projects, Price Quotations, Product
+                Catalog &amp; Tax/VAT/Duty SRO registry), Court Cases, Projects, Instant Work, safe Google Drive snapshot
+                synchronization, and GitHub auto-update support.
               </p>
             </div>
           </div>

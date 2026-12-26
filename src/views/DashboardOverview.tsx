@@ -411,7 +411,7 @@ export const DashboardOverview: React.FC<DashboardOverviewProps> = ({
     { id: 'cases', label: t.nav.courtCases, count: activeCases.length },
     { id: 'projects', label: t.nav.projects, count: activeProjects.length },
     { id: 'instant', label: t.nav.instantWork, count: openInstant.length },
-    { id: 'companies', label: lang === 'bn' ? 'আমাদের কোম্পানি' : 'Our Companies', count: data.companies.length },
+    { id: 'companies', label: lang === 'bn' ? 'কোম্পানি' : 'Company', count: data.companies.length },
   ];
 
   const showCases = tab === 'urgent' || tab === 'all' || tab === 'cases';

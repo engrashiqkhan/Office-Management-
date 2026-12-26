@@ -279,7 +279,7 @@ export default function App() {
     subItems?: Array<{ key: string; label: string; active: boolean; onSelect: () => void }>;
   }> = [
     { id: 'overview', label: t.nav.overview, icon: LayoutDashboard },
-    { id: 'solar', label: lang === 'bn' ? 'সোলার ড্যাশবোর্ড' : 'Solar Dashboard', icon: Sun },
+    { id: 'solar', label: lang === 'bn' ? 'সোলার হাব' : 'Solar Hub', icon: Sun },
     {
       id: 'court_cases',
       label: t.nav.courtCases,
@@ -385,10 +385,7 @@ export default function App() {
       ],
     },
     { id: 'instant_work', label: t.nav.instantWork, icon: Zap },
-    { id: 'compliance', label: t.nav.compliance, icon: Building2 },
-    { id: 'gmail', label: t.nav.gmail, icon: Mail },
-    { id: 'day_close', label: t.nav.dayClose, icon: CalendarCheck },
-    { id: 'documents', label: t.nav.documents, icon: FileText },
+    { id: 'compliance', label: lang === 'bn' ? 'কোম্পানি' : 'Company', icon: Building2 },
     {
       id: 'settings',
       label: t.nav.settings,
@@ -449,8 +446,16 @@ export default function App() {
           },
         },
         {
+          key: 'documents_audit',
+          label: lang === 'bn' ? 'ডকুমেন্টস ও অডিট' : 'Documents & Audit',
+          active: section === 'documents',
+          onSelect: () => {
+            setSection('documents');
+          },
+        },
+        {
           key: 'about',
-          label: t.settings.subMenus.about,
+          label: lang === 'bn' ? 'আপডেট ও অ্যাবাউট' : 'Updates & About',
           active: section === 'settings' && settingsSubTab === 'about',
           onSelect: () => {
             setSettingsSubTab('about');
@@ -670,36 +675,6 @@ export default function App() {
               <MessageCircle className="h-3.5 w-3.5 text-emerald-700" />
               <span className="hidden sm:inline">WhatsApp</span>
             </button>
-
-            {gmailSession.hasGmailToken ? (
-              <button
-                type="button"
-                onClick={() => setSection('gmail')}
-                title={`Open Gmail Inbox (${gmailSession.email})`}
-                className="inline-flex items-center gap-1.5 rounded-lg border border-blue-200 bg-blue-50 px-3 py-1.5 text-xs font-semibold text-blue-800 hover:bg-blue-100 whitespace-nowrap max-w-[190px]"
-              >
-                <Mail className="h-3.5 w-3.5 shrink-0" />
-                <span className="truncate hidden sm:inline">{gmailSession.email || 'Gmail Inbox'}</span>
-              </button>
-            ) : (
-              <button
-                type="button"
-                onClick={() => {
-                  setGmailInitErr('');
-                  signInWithGmailOAuth()
-                    .then(() => setSection('gmail'))
-                    .catch((err) => {
-                      setGmailInitErr(err instanceof Error ? err.message : 'Google Sign-In failed');
-                      setSettingsSubTab('mobile_security');
-                      setSection('settings');
-                    });
-                }}
-                className="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50 whitespace-nowrap"
-              >
-                <Mail className="h-3.5 w-3.5 text-blue-700" />
-                <span className="hidden sm:inline">Connect Gmail</span>
-              </button>
-            )}
 
             <button
               type="button"
@@ -965,6 +940,7 @@ export default function App() {
                 initialGmailError={gmailInitErr}
                 onClearGmailError={() => setGmailInitErr('')}
                 onRequirePassword={requirePassword}
+                onOpenDocumentsAudit={() => setSection('documents')}
                 onRefresh={refreshData}
               />
             )}

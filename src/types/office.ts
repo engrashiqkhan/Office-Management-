@@ -906,6 +906,7 @@ export interface BootstrapPayload {
   solarSiteProgress?: SolarSiteProgress[];
   solarPanels?: SolarPanelCatalogItem[];
   solarPolicy?: SolarPolicyRule | null;
+  solarTaxSro?: SolarTaxSroRule | null;
   taskProgressLogs: TaskProgressLog[];
   instantTasks: InstantTask[];
   instantTaskLogs: InstantTaskLog[];
@@ -915,3 +916,223 @@ export interface BootstrapPayload {
   dayCloseLogs: DayCloseLog[];
   auditLogs: AuditLog[];
 }
+
+// ---------- SOLAR PRICE QUOTATIONS, CATALOG & TAX/VAT/DUTY SRO ----------
+
+export type SolarQuotationMode = 'foreign_local' | 'local_packages' | 'multi_option';
+export type SolarQuotationStatus =
+  | 'Draft'
+  | 'Sent'
+  | 'Revised'
+  | 'Under Negotiation'
+  | 'Accepted'
+  | 'Lost'
+  | 'Expired';
+export type SolarQuotationTaxMode = 'exclusive' | 'inclusive' | 'custom';
+export type SolarQuotationPriceFlag = 'normal' | 'at_actual' | 'client_scope' | 'as_required' | 'per_package';
+export type SolarQuotationPart = 'foreign_dutiable' | 'foreign_service' | 'local';
+
+export interface SolarTaxSroRule {
+  id?: number;
+  sro_key: string;
+  sro_no: string;
+  title: string;
+  effective_date: string;
+  hs_codes: string;
+  govt_duty_exempted_pct: number;
+  commercial_duty_pct: number;
+  local_supply_vat_pct: number;
+  service_install_vat_pct: number;
+  ait_pct: number;
+  summary_points_json: string;
+  sources_json: string;
+  last_checked_at: string | null;
+  last_updated_at: string;
+  auto_check_enabled: number;
+  check_status: 'current' | 'updated' | 'error' | 'offline';
+  last_amendment_note: string;
+}
+
+export interface SolarProductCatalogItem {
+  id: number;
+  name: string;
+  normalized_name: string;
+  category: string;
+  brand_origin: string;
+  spec: string;
+  unit: string;
+  currency: 'BDT' | 'USD';
+  default_part: SolarQuotationPart;
+  last_unit_price: number;
+  default_warranty: string;
+  last_company_id: number | null;
+  last_company_name: string;
+  last_quotation_ref: string;
+  price_history_json: string;
+  usage_count: number;
+  updated_at: string;
+  created_at: string;
+}
+
+export interface SolarQuotationCompanySnapshot {
+  company_id: number | null;
+  name: string;
+  company_type: string;
+  address: string;
+  phone: string;
+  email: string;
+  tin: string;
+  bin: string;
+  signatory_name: string;
+  signatory_designation: string;
+  signatory_cell: string;
+}
+
+export interface SolarQuotationLineItem {
+  id: string;
+  part: SolarQuotationPart;
+  description: string;
+  brand_origin: string;
+  spec?: string;
+  warranty: string;
+  qty: number | null;
+  unit: string;
+  unit_price: number | null;
+  price_flag: SolarQuotationPriceFlag;
+  remarks?: string;
+  catalog_id?: number | null;
+  override_warning_reason?: string;
+}
+
+export interface SolarQuotationOption {
+  id: string;
+  code: string; // e.g., "OPTION A"
+  title: string; // e.g., "Hybrid System (1 Set: 125 kW Inverter + 261 kWh Battery Bank)"
+  subtitle: string;
+  pv_capacity_kwp: number;
+  include_foreign_part: boolean;
+  include_battery: boolean;
+  items: SolarQuotationLineItem[];
+}
+
+export interface SolarQuotationPackage {
+  id: string;
+  code: string; // e.g., "Package A"
+  name: string; // e.g., "RCC Structure"
+  rate_bdt_per_wp: number;
+  notes?: string;
+}
+
+export interface SolarQuotationOptionalItem {
+  id: string;
+  category: string;
+  description: string;
+  brand_origin: string;
+  qty: number | null;
+  unit: string;
+  unit_price: number | null;
+  currency: 'BDT' | 'USD';
+  price_flag: 'normal' | 'at_actual' | 'client_scope';
+  remarks: string;
+  selected_note?: string;
+}
+
+export interface SolarQuotationTerms {
+  validity_days: number;
+  validity_note: string;
+  work_duration_text: string;
+  delivery_foreign_text: string;
+  delivery_local_text: string;
+  delivery_force_note: string;
+  taxes_clause: string;
+  currency_clause: string;
+  scope_billing_clause: string;
+  client_responsibility_clause: string;
+  force_majeure_clause: string;
+  governing_law_type: 'govt_ppr' | 'private_commercial';
+  governing_law_clause: string;
+  training_clause: string;
+  payment_foreign_text: string;
+  payment_local_milestones: Array<{ label: string; pct: number }>;
+  warranty_inverter_years: number;
+  warranty_battery_years: number;
+  warranty_panel_years: number;
+  warranty_extra_text: string;
+  warranty_void_conditions: string[];
+  after_sales_clause: string;
+  extra_notes: string;
+}
+
+export interface SolarQuotationWarning {
+  id: string;
+  level: 'error' | 'warning' | 'info';
+  scope: 'intra_quote' | 'catalog' | 'cross_quote' | 'consistency';
+  title: string;
+  message: string;
+  item_key?: string;
+  suggested_price?: number;
+  currency?: 'BDT' | 'USD';
+  source_ref?: string;
+  affected_refs?: Array<{ optionId: string; itemId: string; price: number }>;
+}
+
+export interface SolarQuotation {
+  id: number;
+  ref_no: string;
+  quote_date: string;
+  revision_no: number;
+  status: SolarQuotationStatus;
+  mode: SolarQuotationMode;
+  project_id: number | null;
+  project_title?: string;
+  company_id: number | null;
+  company_snapshot_json: string;
+  client_name: string;
+  client_designation: string;
+  client_org: string;
+  client_address: string;
+  client_phone: string;
+  client_email: string;
+  project_address: string;
+  subject: string;
+  intro_text: string;
+  capacity_kwp: number;
+  fx_rate_usd_bdt: number;
+  govt_duty_pct: number;
+  commercial_duty_pct: number;
+  show_dual_duty: number;
+  tax_mode: SolarQuotationTaxMode;
+  equipment_vat_pct: number;
+  service_vat_pct: number;
+  ait_pct: number;
+  sro_ref_no: string;
+  sro_snapshot_json: string;
+  options_json: string;
+  packages_json: string;
+  optional_items_json: string;
+  terms_json: string;
+  warnings_json: string;
+  export_show_company_header: number;
+  export_top_margin_mm: number;
+  export_bottom_margin_mm: number;
+  export_footer_note: string;
+  total_summary_bdt: number;
+  notes: string;
+  created_by: string;
+  created_at: string;
+  updated_at: string;
+}
+
+export interface SolarQuotationRevision {
+  id: number;
+  quotation_id: number;
+  revision_no: number;
+  revision_label: string;
+  revision_reason: string;
+  revised_by: string;
+  total_summary_bdt: number;
+  snapshot_json: string;
+  diff_json: string;
+  created_at: string;
+}
+

@@ -10,6 +10,7 @@ import {
   WORKSPACE_SUBDIRS,
 } from './workspace.ts';
 import type { AppSettings } from './types.ts';
+import { DEFAULT_SOLAR_TAX_SRO } from '../src/lib/solarQuotation.ts';
 
 export const DATA_DIR = path.resolve(
   process.env.OFFICE_DATA_DIR && process.env.OFFICE_DATA_DIR.trim()
@@ -881,7 +882,159 @@ function applySafeMigrations(): void {
       is_active INTEGER NOT NULL DEFAULT 1,
       created_at TEXT NOT NULL
     );
+
+    -- Bangladesh Solar Tax / VAT / Import Duty SRO Registry (auto-updated separately from Net Metering)
+    CREATE TABLE IF NOT EXISTS solar_tax_sro_rules (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      sro_key TEXT NOT NULL UNIQUE,
+      sro_no TEXT NOT NULL,
+      title TEXT NOT NULL,
+      effective_date TEXT NOT NULL,
+      hs_codes TEXT NOT NULL DEFAULT '',
+      govt_duty_exempted_pct REAL NOT NULL DEFAULT 2,
+      commercial_duty_pct REAL NOT NULL DEFAULT 68,
+      local_supply_vat_pct REAL NOT NULL DEFAULT 7.5,
+      service_install_vat_pct REAL NOT NULL DEFAULT 15,
+      ait_pct REAL NOT NULL DEFAULT 5,
+      summary_points_json TEXT NOT NULL DEFAULT '[]',
+      sources_json TEXT NOT NULL DEFAULT '[]',
+      last_checked_at TEXT,
+      last_updated_at TEXT NOT NULL,
+      auto_check_enabled INTEGER NOT NULL DEFAULT 1,
+      check_status TEXT NOT NULL DEFAULT 'current',
+      last_amendment_note TEXT NOT NULL DEFAULT ''
+    );
+
+    -- Reusable Solar Product Catalog (auto-populated from quotations for fast auto-fill & price guardrails)
+    CREATE TABLE IF NOT EXISTS solar_product_catalog (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      name TEXT NOT NULL,
+      normalized_name TEXT NOT NULL,
+      category TEXT NOT NULL DEFAULT 'Equipment',
+      brand_origin TEXT NOT NULL DEFAULT '',
+      spec TEXT NOT NULL DEFAULT '',
+      unit TEXT NOT NULL DEFAULT 'Pc',
+      currency TEXT NOT NULL DEFAULT 'BDT',
+      default_part TEXT NOT NULL DEFAULT 'local',
+      last_unit_price REAL NOT NULL DEFAULT 0,
+      default_warranty TEXT NOT NULL DEFAULT '',
+      last_company_id INTEGER,
+      last_company_name TEXT NOT NULL DEFAULT '',
+      last_quotation_ref TEXT NOT NULL DEFAULT '',
+      price_history_json TEXT NOT NULL DEFAULT '[]',
+      usage_count INTEGER NOT NULL DEFAULT 1,
+      created_at TEXT NOT NULL,
+      updated_at TEXT NOT NULL
+    );
+
+    CREATE INDEX IF NOT EXISTS idx_solar_prod_cat_norm
+      ON solar_product_catalog(normalized_name, currency);
+
+    -- Solar Price Quotations (supports standalone OR project-linked, 3 modes, locked SRO/FX snapshots)
+    CREATE TABLE IF NOT EXISTS solar_quotations (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      ref_no TEXT NOT NULL,
+      quote_date TEXT NOT NULL,
+      revision_no INTEGER NOT NULL DEFAULT 0,
+      status TEXT NOT NULL DEFAULT 'Draft',
+      mode TEXT NOT NULL DEFAULT 'foreign_local',
+      project_id INTEGER,
+      company_id INTEGER,
+      company_snapshot_json TEXT NOT NULL DEFAULT '{}',
+      client_name TEXT NOT NULL DEFAULT '',
+      client_designation TEXT NOT NULL DEFAULT '',
+      client_org TEXT NOT NULL DEFAULT '',
+      client_address TEXT NOT NULL DEFAULT '',
+      client_phone TEXT NOT NULL DEFAULT '',
+      client_email TEXT NOT NULL DEFAULT '',
+      project_address TEXT NOT NULL DEFAULT '',
+      subject TEXT NOT NULL DEFAULT '',
+      intro_text TEXT NOT NULL DEFAULT '',
+      capacity_kwp REAL NOT NULL DEFAULT 0,
+      fx_rate_usd_bdt REAL NOT NULL DEFAULT 125,
+      govt_duty_pct REAL NOT NULL DEFAULT 2,
+      commercial_duty_pct REAL NOT NULL DEFAULT 68,
+      show_dual_duty INTEGER NOT NULL DEFAULT 1,
+      tax_mode TEXT NOT NULL DEFAULT 'exclusive',
+      equipment_vat_pct REAL NOT NULL DEFAULT 7.5,
+      service_vat_pct REAL NOT NULL DEFAULT 15,
+      ait_pct REAL NOT NULL DEFAULT 5,
+      sro_ref_no TEXT NOT NULL DEFAULT '',
+      sro_snapshot_json TEXT NOT NULL DEFAULT '{}',
+      options_json TEXT NOT NULL DEFAULT '[]',
+      packages_json TEXT NOT NULL DEFAULT '[]',
+      optional_items_json TEXT NOT NULL DEFAULT '[]',
+      terms_json TEXT NOT NULL DEFAULT '{}',
+      warnings_json TEXT NOT NULL DEFAULT '[]',
+      export_show_company_header INTEGER NOT NULL DEFAULT 0,
+      export_top_margin_mm REAL NOT NULL DEFAULT 38,
+      export_bottom_margin_mm REAL NOT NULL DEFAULT 24,
+      export_footer_note TEXT NOT NULL DEFAULT '',
+      total_summary_bdt REAL NOT NULL DEFAULT 0,
+      notes TEXT NOT NULL DEFAULT '',
+      created_by TEXT NOT NULL DEFAULT '',
+      created_at TEXT NOT NULL,
+      updated_at TEXT NOT NULL,
+      FOREIGN KEY (project_id) REFERENCES projects(id) ON DELETE SET NULL,
+      FOREIGN KEY (company_id) REFERENCES companies(id) ON DELETE SET NULL
+    );
+
+    CREATE INDEX IF NOT EXISTS idx_solar_quotations_status
+      ON solar_quotations(status, updated_at);
+    CREATE INDEX IF NOT EXISTS idx_solar_quotations_project
+      ON solar_quotations(project_id);
+
+    -- Immutable Quotation Revision History (R0 -> R1 -> R2...)
+    CREATE TABLE IF NOT EXISTS solar_quotation_revisions (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      quotation_id INTEGER NOT NULL,
+      revision_no INTEGER NOT NULL,
+      revision_label TEXT NOT NULL,
+      revision_reason TEXT NOT NULL DEFAULT '',
+      revised_by TEXT NOT NULL DEFAULT '',
+      total_summary_bdt REAL NOT NULL DEFAULT 0,
+      snapshot_json TEXT NOT NULL,
+      diff_json TEXT NOT NULL DEFAULT '[]',
+      created_at TEXT NOT NULL,
+      FOREIGN KEY (quotation_id) REFERENCES solar_quotations(id) ON DELETE CASCADE
+    );
+
+    CREATE INDEX IF NOT EXISTS idx_solar_quote_rev_qid
+      ON solar_quotation_revisions(quotation_id, revision_no DESC);
   `);
+
+  // Seed default active Bangladesh Solar Tax/VAT/Duty SRO baseline if missing
+  const existingSro = db
+    .prepare('SELECT id FROM solar_tax_sro_rules WHERE sro_key = ?')
+    .get(DEFAULT_SOLAR_TAX_SRO.sro_key);
+  if (!existingSro) {
+    db.prepare(`
+      INSERT INTO solar_tax_sro_rules (
+        sro_key, sro_no, title, effective_date, hs_codes,
+        govt_duty_exempted_pct, commercial_duty_pct, local_supply_vat_pct, service_install_vat_pct, ait_pct,
+        summary_points_json, sources_json, last_checked_at, last_updated_at,
+        auto_check_enabled, check_status, last_amendment_note
+      ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+    `).run(
+      DEFAULT_SOLAR_TAX_SRO.sro_key,
+      DEFAULT_SOLAR_TAX_SRO.sro_no,
+      DEFAULT_SOLAR_TAX_SRO.title,
+      DEFAULT_SOLAR_TAX_SRO.effective_date,
+      DEFAULT_SOLAR_TAX_SRO.hs_codes,
+      DEFAULT_SOLAR_TAX_SRO.govt_duty_exempted_pct,
+      DEFAULT_SOLAR_TAX_SRO.commercial_duty_pct,
+      DEFAULT_SOLAR_TAX_SRO.local_supply_vat_pct,
+      DEFAULT_SOLAR_TAX_SRO.service_install_vat_pct,
+      DEFAULT_SOLAR_TAX_SRO.ait_pct,
+      DEFAULT_SOLAR_TAX_SRO.summary_points_json,
+      DEFAULT_SOLAR_TAX_SRO.sources_json,
+      null,
+      new Date().toISOString(),
+      DEFAULT_SOLAR_TAX_SRO.auto_check_enabled,
+      DEFAULT_SOLAR_TAX_SRO.check_status,
+      DEFAULT_SOLAR_TAX_SRO.last_amendment_note
+    );
+  }
 
   // Additive smart solar extensions (multiple contacts, surveyor team, custom panel size, row-gap note)
   ensureColumn('project_sites', 'contacts_json', "TEXT DEFAULT '[]'");
@@ -1912,6 +2065,10 @@ export function restoreFromSqliteSnapshot(
     'solar_desk_gate',
     'solar_feasibility_report_drafts',
     'solar_report_learning_memory',
+    'solar_tax_sro_rules',
+    'solar_product_catalog',
+    'solar_quotations',
+    'solar_quotation_revisions',
     'task_progress_logs',
     'instant_tasks',
     'instant_task_logs',

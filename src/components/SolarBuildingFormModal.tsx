@@ -12,6 +12,7 @@ import {
   Loader2,
   Plus,
   RotateCcw,
+  Save,
   Trash2,
   Users,
   X,
@@ -540,6 +541,104 @@ export const SolarBuildingFormModal: React.FC<SolarBuildingFormModalProps> = ({
     }
   };
 
+  const buildSurveyPayload = (statusOverride?: SolarRevisionStatus) => {
+    const cleanContacts = contacts.filter((c) => c.name.trim() || c.mobile.trim());
+    const cleanTeam = surveyorTeam.filter((t) => t.name.trim() || t.mobile.trim());
+    return {
+      site_id: siteId,
+      building_code: buildingCode.trim(),
+      building_name: buildingName.trim(),
+      survey_date: surveyDate,
+      contact_person: cleanContacts[0]?.name.trim() || '',
+      contact_mobile: cleanContacts[0]?.mobile.trim() || '',
+      contacts: cleanContacts,
+      gps_coords: gpsCoords.trim(),
+      building_height_ft: heightFt === '' ? null : Number(heightFt),
+      num_floors: numFloors === '' ? null : Number(numFloors),
+      roof_type: roofType,
+      roof_access: roofAccess,
+      roof_surface: roofSurface,
+      roof_condition: roofCondition,
+      waterproofing,
+      obstacles,
+      obstacles_other: obstaclesOther.trim(),
+      photos: roofPhotos,
+      roof_blocks: roofBlocks,
+      total_usable_area_sqft: totalAreaSqft,
+      data_status: dataStatus,
+      electrical,
+      mccb_rows: mccbRows,
+      new_power_line: powerLine,
+      sketch_notes: sketchNotes,
+      surveyor_name: surveyorName.trim(),
+      surveyor_mobile: surveyorMobile.trim(),
+      surveyor_team: cleanTeam,
+      panel_config: panelConfig,
+      signature_note: signatureNote.trim(),
+      remarks,
+      revision_status: statusOverride ?? revisionStatus,
+      revision_note: revisionNote.trim(),
+      cluster_group: clusterGroup.trim(),
+      manual_opex_override: manualOpexOverride ? 1 : 0,
+      override_note: overrideNote.trim(),
+      same_design_source_id: sameDesignSourceId,
+      same_design_group: sameDesignGroup,
+      assigned_substation_id: assignedSubstationId,
+      assigned_generator_ids: assignedGeneratorIds,
+      net_metering: netMetering,
+    };
+  };
+
+  const handleSaveDraft = async () => {
+    setError('');
+    if (!siteId) {
+      setError('Please select a Site before saving a draft.');
+      return;
+    }
+    if (!buildingName.trim()) {
+      setActiveSec(1);
+      setError('Please enter Building Name before saving a draft.');
+      return;
+    }
+    setSaving(true);
+    try {
+      const payload = buildSurveyPayload('Survey Draft');
+      if (building) {
+        if (onRequirePassword) {
+          setSaving(false);
+          onRequirePassword(
+            'verify',
+            `Save draft edits to building survey "${buildingName.trim()}"`,
+            async (password) => {
+              await apiRequest(`/api/projects/${projectId}/solar-buildings/${building.id}`, {
+                method: 'PUT',
+                body: { ...payload, password },
+              });
+              await onSaved();
+              onClose();
+            }
+          );
+          return;
+        }
+        await apiRequest(`/api/projects/${projectId}/solar-buildings/${building.id}`, {
+          method: 'PUT',
+          body: payload,
+        });
+      } else {
+        await apiRequest(`/api/projects/${projectId}/solar-buildings`, {
+          method: 'POST',
+          body: payload,
+        });
+      }
+      await onSaved();
+      onClose();
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Failed to save draft.');
+    } finally {
+      setSaving(false);
+    }
+  };
+
   const handleSave = async (e: React.FormEvent) => {
     e.preventDefault();
     if (activeSec < 5) {
@@ -558,51 +657,7 @@ export const SolarBuildingFormModal: React.FC<SolarBuildingFormModalProps> = ({
     setMissingFields([]);
     setSaving(true);
     try {
-      const cleanContacts = contacts.filter((c) => c.name.trim() || c.mobile.trim());
-      const cleanTeam = surveyorTeam.filter((t) => t.name.trim() || t.mobile.trim());
-      const payload = {
-        site_id: siteId,
-        building_code: buildingCode.trim(),
-        building_name: buildingName.trim(),
-        survey_date: surveyDate,
-        contact_person: cleanContacts[0]?.name.trim() || '',
-        contact_mobile: cleanContacts[0]?.mobile.trim() || '',
-        contacts: cleanContacts,
-        gps_coords: gpsCoords.trim(),
-        building_height_ft: heightFt === '' ? null : Number(heightFt),
-        num_floors: numFloors === '' ? null : Number(numFloors),
-        roof_type: roofType,
-        roof_access: roofAccess,
-        roof_surface: roofSurface,
-        roof_condition: roofCondition,
-        waterproofing,
-        obstacles,
-        obstacles_other: obstaclesOther.trim(),
-        photos: roofPhotos,
-        roof_blocks: roofBlocks,
-        total_usable_area_sqft: totalAreaSqft,
-        data_status: dataStatus,
-        electrical,
-        mccb_rows: mccbRows,
-        new_power_line: powerLine,
-        sketch_notes: sketchNotes,
-        surveyor_name: surveyorName.trim(),
-        surveyor_mobile: surveyorMobile.trim(),
-        surveyor_team: cleanTeam,
-        panel_config: panelConfig,
-        signature_note: signatureNote.trim(),
-        remarks,
-        revision_status: revisionStatus,
-        revision_note: revisionNote.trim(),
-        cluster_group: clusterGroup.trim(),
-        manual_opex_override: manualOpexOverride ? 1 : 0,
-        override_note: overrideNote.trim(),
-        same_design_source_id: sameDesignSourceId,
-        same_design_group: sameDesignGroup,
-        assigned_substation_id: assignedSubstationId,
-        assigned_generator_ids: assignedGeneratorIds,
-        net_metering: netMetering,
-      };
+      const payload = buildSurveyPayload();
       if (building) {
         if (onRequirePassword) {
           setSaving(false);
@@ -2562,6 +2617,15 @@ export const SolarBuildingFormModal: React.FC<SolarBuildingFormModalProps> = ({
                 Back
               </button>
             )}
+            <button
+              type="button"
+              onClick={handleSaveDraft}
+              disabled={saving}
+              className="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs font-semibold text-slate-900 hover:bg-slate-100 disabled:opacity-60"
+            >
+              <Save className="h-3.5 w-3.5" />
+              Save as Draft
+            </button>
             {activeSec < 5 ? (
               <button
                 type="button"

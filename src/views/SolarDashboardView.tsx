@@ -20,6 +20,7 @@ import {
   type SolarExcelPreviewPayload,
 } from '../components/SolarExcelImportWizardModal';
 import { SolarUnifiedWorkspace } from '../components/SolarUnifiedWorkspace';
+import { SolarQuotationsHub } from '../components/SolarQuotationsHub';
 import type {
   BootstrapPayload,
   Language,
@@ -97,6 +98,7 @@ export const SolarDashboardView: React.FC<SolarDashboardViewProps> = ({
   onRefresh,
 }) => {
   const [modelFilter, setModelFilter] = useState<'ALL' | 'OPEX' | 'CAPEX' | 'BOTH'>('ALL');
+  const [hubMode, setHubMode] = useState<'projects' | 'quotations' | 'catalog'>('projects');
   const [subMode, setSubMode] = useState<'process' | 'docs' | 'tasks'>('process');
   const [gateMap, setGateMap] = useState<Record<number, DeskGateRecord>>({});
   const [loadingGates, setLoadingGates] = useState(false);
@@ -207,40 +209,77 @@ export const SolarDashboardView: React.FC<SolarDashboardViewProps> = ({
             <div>
               <h1 className="flex items-center gap-2 font-display text-xl font-bold text-slate-900">
                 <Sun className="h-5 w-5 text-amber-600" />
-                {lang === 'bn' ? 'সোলার ড্যাশবোর্ড ও ওয়ার্কফ্লো' : 'Solar Dashboard & Workflow'}
+                {lang === 'bn' ? 'সোলার হাব ও কোটেশন' : 'Solar Hub'}
               </h1>
               <p className="mt-0.5 text-xs text-slate-500">
                 {lang === 'bn'
-                  ? 'OPEX (১৫–৩০ বছর PPA), CAPEX (দ্রুত কোটেশন → WO), এবং ডুয়াল-ট্র্যাক (BOTH) প্রজেক্ট এক জায়গায় পরিচালনা করুন।'
-                  : 'Manage OPEX (15–30 yr PPA), CAPEX (Quotation → WO), and Dual-Track (BOTH) projects in one place.'}
+                  ? 'সোলার প্রজেক্ট (OPEX/CAPEX/BOTH), প্রাইস কোটেশন, প্রোডাক্ট ক্যাটালগ ও ট্যাক্স/ভ্যাট SRO।'
+                  : 'Manage Solar Projects (OPEX/CAPEX/BOTH), Price Quotations, Product Catalog & Tax/VAT SRO.'}
               </p>
             </div>
             <div className="flex flex-wrap items-center gap-2">
               <div className="inline-flex rounded-lg border border-slate-200 bg-white p-0.5 text-xs">
-                {(['ALL', 'OPEX', 'CAPEX', 'BOTH'] as const).map((m) => (
+                {(
+                  [
+                    { id: 'projects', label: lang === 'bn' ? 'সোলার প্রজেক্ট' : 'Solar Projects' },
+                    { id: 'quotations', label: lang === 'bn' ? 'প্রাইস কোটেশন' : 'Price Quotations' },
+                    { id: 'catalog', label: lang === 'bn' ? 'ক্যাটালগ ও SRO' : 'Catalog & SRO' },
+                  ] as const
+                ).map((t) => (
                   <button
-                    key={m}
+                    key={t.id}
                     type="button"
-                    onClick={() => setModelFilter(m)}
-                    className={`rounded-md px-2.5 py-1 font-semibold whitespace-nowrap transition-colors ${
-                      modelFilter === m ? 'bg-slate-900 text-white' : 'text-slate-600 hover:text-slate-900'
+                    onClick={() => setHubMode(t.id)}
+                    className={`rounded-md px-3 py-1.5 font-semibold whitespace-nowrap shrink-0 transition-colors ${
+                      hubMode === t.id ? 'bg-slate-900 text-white' : 'text-slate-600 hover:text-slate-900'
                     }`}
                   >
-                    {m === 'ALL' ? 'All' : m}
+                    {t.label}
                   </button>
                 ))}
               </div>
-              <button
-                type="button"
-                onClick={onOpenNewSolarProject}
-                className="inline-flex items-center gap-1.5 rounded-lg bg-slate-900 px-3.5 py-2 text-xs font-semibold text-white hover:bg-slate-800 whitespace-nowrap"
-              >
-                <Plus className="h-3.5 w-3.5" />
-                {lang === 'bn' ? 'নতুন সোলার প্রজেক্ট' : 'New Solar Project'}
-              </button>
+              {hubMode === 'projects' && (
+                <>
+                  <div className="inline-flex rounded-lg border border-slate-200 bg-white p-0.5 text-xs">
+                    {(['ALL', 'OPEX', 'CAPEX', 'BOTH'] as const).map((m) => (
+                      <button
+                        key={m}
+                        type="button"
+                        onClick={() => setModelFilter(m)}
+                        className={`rounded-md px-2.5 py-1 font-semibold whitespace-nowrap transition-colors ${
+                          modelFilter === m ? 'bg-slate-900 text-white' : 'text-slate-600 hover:text-slate-900'
+                        }`}
+                      >
+                        {m === 'ALL' ? 'All' : m}
+                      </button>
+                    ))}
+                  </div>
+                  <button
+                    type="button"
+                    onClick={onOpenNewSolarProject}
+                    className="inline-flex items-center gap-1.5 rounded-lg bg-slate-900 px-3.5 py-2 text-xs font-semibold text-white hover:bg-slate-800 whitespace-nowrap"
+                  >
+                    <Plus className="h-3.5 w-3.5" />
+                    {lang === 'bn' ? 'নতুন সোলার প্রজেক্ট' : 'New Solar Project'}
+                  </button>
+                </>
+              )}
             </div>
           </div>
 
+          {hubMode !== 'projects' ? (
+            <SolarQuotationsHub
+              companies={data.companies}
+              solarProjects={solarProjects}
+              initialTab={hubMode === 'catalog' ? 'catalog' : 'quotations'}
+              onOpenProject={(pid) => {
+                setHubMode('projects');
+                onSelectProject(pid);
+              }}
+              onRefreshBootstrap={onRefresh}
+            />
+          ) : (
+            <>
           {/* Portfolio Summary KPI Strip (single flat hairline container) */}
           <div className="grid grid-cols-2 divide-y sm:divide-y-0 sm:divide-x divide-slate-200 sm:grid-cols-4 rounded-xl border border-slate-200 bg-white">
             <div className="px-4 py-3">
@@ -341,6 +380,8 @@ export const SolarDashboardView: React.FC<SolarDashboardViewProps> = ({
                 );
               })}
             </div>
+          )}
+            </>
           )}
         </>
       ) : (

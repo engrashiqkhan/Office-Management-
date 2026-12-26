@@ -92,6 +92,8 @@ import {
   scheduleDailyPolicyAutoCheck,
   updateSolarPolicyManual,
 } from './server/policyUpdater.ts';
+import { registerSolarQuotationRoutes } from './server/solarQuotationRoutes.ts';
+import { getActiveSolarTaxSro, scheduleDailyTaxSroAutoCheck } from './server/solarTaxSroUpdater.ts';
 import {
   buildSolarOcrPreviewPayload,
   commitSolarExcelRows,
@@ -710,6 +712,7 @@ function buildBootstrapPayload() {
     .prepare('SELECT * FROM solar_panels ORDER BY is_default DESC, brand ASC, watt ASC')
     .all();
   const solarPolicy = getActiveSolarPolicy();
+  const solarTaxSro = getActiveSolarTaxSro();
   const taskProgressLogs = db.prepare('SELECT * FROM task_progress_logs ORDER BY log_date DESC, id DESC').all();
 
   const instantTasks = db.prepare('SELECT * FROM instant_tasks ORDER BY work_date DESC, id DESC').all();
@@ -748,6 +751,7 @@ function buildBootstrapPayload() {
     solarSiteProgress,
     solarPanels,
     solarPolicy,
+    solarTaxSro,
     taskProgressLogs,
     instantTasks,
     instantTaskLogs,
@@ -12526,6 +12530,8 @@ app.get('/api/reports/court-case/:id/:format', async (req, res) => {
   res.send(buf);
 });
 
+registerSolarQuotationRoutes(app);
+
 // ---------- VITE / STATIC SERVING ----------
 async function startServer() {
   if (process.env.NODE_ENV !== 'production') {
@@ -12561,6 +12567,7 @@ async function startServer() {
       }
     }
     scheduleDailyPolicyAutoCheck();
+    scheduleDailyTaxSroAutoCheck();
   });
 }
 
