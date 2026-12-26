@@ -1,0 +1,6 @@
+{
+  "name": "Office Management",
+  "description": "Office Management — Multi-disciplinary consultancy, court case tracking, compliance, and project execution platform. Developed by Engr Ashiq Khan.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,1018 @@
+{
+  "application": "Office Management",
+  "developer": "Developed by Engr Ashiq Khan",
+  "exportedAt": "2026-12-18T18:31:29.643Z",
+  "reason": "app_close",
+  "snapshotStamp": "2026-12-18T18-31-29-643Z",
+  "companies": [],
+  "companyComplianceSlots": [],
+  "courtCases": [],
+  "courtCaseParties": [],
+  "courtCaseHearings": [],
+  "courtCaseTasks": [],
+  "courtCaseTransfers": [],
+  "courtCaseHigherRefs": [],
+  "projects": [],
+  "projectSites": [],
+  "projectTasks": [],
+  "taskProgressLogs": [],
+  "instantTasks": [],
+  "instantTaskLogs": [],
+  "holidays": [
+    {
+      "id": 1,
+      "holiday_date": "2026-02-21",
+      "title": "Shaheed Day & International Mother Language Day",
+      "title_bn": "শহীদ দিবস ও আন্তর্জাতিক মাতৃভাষা দিবস",
+      "type": "govt",
+      "created_at": "2026-12-15T11:39:08.260Z"
+    },
+    {
+      "id": 2,
+      "holiday_date": "2026-03-26",
+      "title": "Independence & National Day",
+      "title_bn": "স্বাধীনতা ও জাতীয় দিবস",
+      "type": "govt",
+      "created_at": "2026-12-15T11:39:08.260Z"
+    },
+    {
+      "id": 3,
+      "holiday_date": "2026-04-14",
+      "title": "Pohela Boishakh (Bengali New Year)",
+      "title_bn": "পহেলা বৈশাখ",
+      "type": "govt",
+      "created_at": "2026-12-15T11:39:08.260Z"
+    },
+    {
+      "id": 4,
+      "holiday_date": "2026-05-01",
+      "title": "May Day",
+      "title_bn": "মে দিবস",
+      "type": "govt",
+      "created_at": "2026-12-15T11:39:08.260Z"
+    },
+    {
+      "id": 5,
+      "holiday_date": "2026-08-05",
+      "title": "July Mass Uprising Day",
+      "title_bn": "জুলাই গণঅভ্যুত্থান দিবস",
+      "type": "govt",
+      "created_at": "2026-12-15T11:39:08.260Z"
+    },
+    {
+      "id": 6,
+      "holiday_date": "2026-12-16",
+      "title": "Victory Day",
+      "title_bn": "বিজয় দিবস",
+      "type": "govt",
+      "created_at": "2026-12-15T11:39:08.260Z"
+    },
+    {
+      "id": 7,
+      "holiday_date": "2026-12-25",
+      "title": "Christmas Day",
+      "title_bn": "বড়দিন",
+      "type": "govt",
+      "created_at": "2026-12-15T11:39:08.260Z"
+    },
+    {
+      "id": 8,
+      "holiday_date": "2027-02-21",
+      "title": "Shaheed Day & International Mother Language Day",
+      "title_bn": "শহীদ দিবস ও আন্তর্জাতিক মাতৃভাষা দিবস",
+      "type": "govt",
+      "created_at": "2026-12-15T11:39:08.260Z"
+    },
+    {
+      "id": 9,
+      "holiday_date": "2027-03-26",
+      "title": "Independence & National Day",
+      "title_bn": "স্বাধীনতা ও জাতীয় দিবস",
+      "type": "govt",
+      "created_at": "2026-12-15T11:39:08.260Z"
+    },
+    {
+      "id": 10,
+      "holiday_date": "2027-04-14",
+      "title": "Pohela Boishakh (Bengali New Year)",
+      "title_bn": "পহেলা বৈশাখ",
+      "type": "govt",
+      "created_at": "2026-12-15T11:39:08.260Z"
+    },
+    {
+      "id": 11,
+      "holiday_date": "2027-05-01",
+      "title": "May Day",
+      "title_bn": "মে দিবস",
+      "type": "govt",
+      "created_at": "2026-12-15T11:39:08.260Z"
+    },
+    {
+      "id": 12,
+      "holiday_date": "2027-12-16",
+      "title": "Victory Day",
+      "title_bn": "বিজয় দিবস",
+      "type": "govt",
+      "created_at": "2026-12-15T11:39:08.260Z"
+    },
+    {
+      "id": 13,
+      "holiday_date": "2027-12-25",
+      "title": "Christmas Day",
+      "title_bn": "বড়দিন",
+      "type": "govt",
+      "created_at": "2026-12-15T11:39:08.260Z"
+    }
+  ],
+  "dayCloseLogs": [],
+  "documents": [],
+  "documentSuggestions": [
+    {
+      "id": 1,
+      "entity_scope": "court_case",
+      "kind": "doc_name",
+      "label": "Order Copy",
+      "usage_count": 1,
+      "last_used_at": "2026-12-15T11:39:08.261Z"
+    },
+    {
+      "id": 2,
+      "entity_scope": "court_case",
+      "kind": "doc_name",
+      "label": "RG Copy",
+      "usage_count": 1,
+      "last_used_at": "2026-12-15T11:39:08.261Z"
+    },
+    {
+      "id": 3,
+      "entity_scope": "court_case",
+      "kind": "doc_name",
+      "label": "Plaint / Arzi",
+      "usage_count": 1,
+      "last_used_at": "2026-12-15T11:39:08.261Z"
+    },
+    {
+      "id": 4,
+      "entity_scope": "court_case",
+      "kind": "doc_name",
+      "label": "Written Statement (WS)",
+      "usage_count": 1,
+      "last_used_at": "2026-12-15T11:39:08.261Z"
+    },
+    {
+      "id": 5,
+      "entity_scope": "court_case",
+      "kind": "doc_name",
+      "label": "Vakalatnama",
+      "usage_count": 1,
+      "last_used_at": "2026-12-15T11:39:08.261Z"
+    },
+    {
+      "id": 6,
+      "entity_scope": "court_case",
+      "kind": "doc_name",
+      "label": "Hearing Certified Copy",
+      "usage_count": 1,
+      "last_used_at": "2026-12-15T11:39:08.261Z"
+    },
+    {
+      "id": 7,
+      "entity_scope": "court_case",
+      "kind": "doc_name",
+      "label": "Exhibit / Evidence",
+      "usage_count": 1,
+      "last_used_at": "2026-12-15T11:39:08.261Z"
+    },
+    {
+      "id": 8,
+      "entity_scope": "court_case",
+      "kind": "doc_name",
+      "label": "Hazira / Time Petition",
+      "usage_count": 1,
+      "last_used_at": "2026-12-15T11:39:08.261Z"
+    },
+    {
+      "id": 9,
+      "entity_scope": "court_case",
+      "kind": "doc_name",
+      "label": "Legal Notice",
+      "usage_count": 1,
+      "last_used_at": "2026-12-15T11:39:08.261Z"
+    },
+    {
+      "id": 10,
+      "entity_scope": "court_case",
+      "kind": "doc_name",
+      "label": "Affidavit",
+      "usage_count": 1,
+      "last_used_at": "2026-12-15T11:39:08.261Z"
+    },
+    {
+      "id": 11,
+      "entity_scope": "court_case",
+      "kind": "doc_name",
+      "label": "Judgment / Decree",
+      "usage_count": 1,
+      "last_used_at": "2026-12-15T11:39:08.261Z"
+    },
+    {
+      "id": 12,
+      "entity_scope": "court_case",
+      "kind": "doc_category",
+      "label": "Court Order Copy",
+      "usage_count": 1,
+      "last_used_at": "2026-12-15T11:39:08.261Z"
+    },
+    {
+      "id": 13,
+      "entity_scope": "court_case",
+      "kind": "doc_category",
+      "label": "RG Copy",
+      "usage_count": 1,
+      "last_used_at": "2026-12-15T11:39:08.261Z"
+    },
+    {
+      "id": 14,
+      "entity_scope": "court_case",
+      "kind": "doc_category",
+      "label": "Petition / Plaint / WS",
+      "usage_count": 1,
+      "last_used_at": "2026-12-15T11:39:08.261Z"
+    },
+    {
+      "id": 15,
+      "entity_scope": "court_case",
+      "kind": "doc_category",
+      "label": "Certified Copy",
+      "usage_count": 1,
+      "last_used_at": "2026-12-15T11:39:08.261Z"
+    },
+    {
+      "id": 16,
+      "entity_scope": "court_case",
+      "kind": "doc_category",
+      "label": "Exhibit / Evidence",
+      "usage_count": 1,
+      "last_used_at": "2026-12-15T11:39:08.261Z"
+    },
+    {
+      "id": 17,
+      "entity_scope": "court_case",
+      "kind": "doc_category",
+      "label": "Legal Notice",
+      "usage_count": 1,
+      "last_used_at": "2026-12-15T11:39:08.261Z"
+    },
+    {
+      "id": 18,
+      "entity_scope": "court_case",
+      "kind": "doc_category",
+      "label": "Judgment & Decree",
+      "usage_count": 1,
+      "last_used_at": "2026-12-15T11:39:08.261Z"
+    },
+    {
+      "id": 19,
+      "entity_scope": "project",
+      "kind": "doc_name",
+      "label": "PPA Agreement",
+      "usage_count": 1,
+      "last_used_at": "2026-12-15T11:39:08.261Z"
+    },
+    {
+      "id": 20,
+      "entity_scope": "project",
+      "kind": "doc_name",
+      "label": "MoU Agreement",
+      "usage_count": 1,
+      "last_used_at": "2026-12-15T11:39:08.261Z"
+    },
+    {
+      "id": 21,
+      "entity_scope": "project",
+      "kind": "doc_name",
+      "label": "Security Clearance",
+      "usage_count": 1,
+      "last_used_at": "2026-12-15T11:39:08.261Z"
+    },
+    {
+      "id": 22,
+      "entity_scope": "project",
+      "kind": "doc_name",
+      "label": "Site Survey Report",
+      "usage_count": 1,
+      "last_used_at": "2026-12-15T11:39:08.261Z"
+    },
+    {
+      "id": 23,
+      "entity_scope": "project",
+      "kind": "doc_name",
+      "label": "Soil Test Report",
+      "usage_count": 1,
+      "last_used_at": "2026-12-15T11:39:08.261Z"
+    },
+    {
+      "id": 24,
+      "entity_scope": "project",
+      "kind": "doc_name",
+      "label": "BOQ & Cost Estimate",
+      "usage_count": 1,
+      "last_used_at": "2026-12-15T11:39:08.261Z"
+    },
+    {
+      "id": 25,
+      "entity_scope": "project",
+      "kind": "doc_name",
+      "label": "Technical Drawing",
+      "usage_count": 1,
+      "last_used_at": "2026-12-15T11:39:08.261Z"
+    },
+    {
+      "id": 26,
+      "entity_scope": "project",
+      "kind": "doc_name",
+      "label": "Work Order",
+      "usage_count": 1,
+      "last_used_at": "2026-12-15T11:39:08.261Z"
+    },
+    {
+      "id": 27,
+      "entity_scope": "project",
+      "kind": "doc_name",
+      "label": "Progress Invoice",
+      "usage_count": 1,
+      "last_used_at": "2026-12-15T11:39:08.261Z"
+    },
+    {
+      "id": 28,
+      "entity_scope": "project",
+      "kind": "doc_name",
+      "label": "Completion Certificate",
+      "usage_count": 1,
+      "last_used_at": "2026-12-15T11:39:08.261Z"
+    },
+    {
+      "id": 29,
+      "entity_scope": "project",
+      "kind": "doc_category",
+      "label": "PPA / MoU / Agreement",
+      "usage_count": 1,
+      "last_used_at": "2026-12-15T11:39:08.261Z"
+    },
+    {
+      "id": 30,
+      "entity_scope": "project",
+      "kind": "doc_category",
+      "label": "Clearance & Approval",
+      "usage_count": 1,
+      "last_used_at": "2026-12-15T11:39:08.261Z"
+    },
+    {
+      "id": 31,
+      "entity_scope": "project",
+      "kind": "doc_category",
+      "label": "Engineering & Survey",
+      "usage_count": 1,
+      "last_used_at": "2026-12-15T11:39:08.261Z"
+    },
+    {
+      "id": 32,
+      "entity_scope": "project",
+      "kind": "doc_category",
+      "label": "BOQ & Drawing",
+      "usage_count": 1,
+      "last_used_at": "2026-12-15T11:39:08.261Z"
+    },
+    {
+      "id": 33,
+      "entity_scope": "project",
+      "kind": "doc_category",
+      "label": "Work Order & Billing",
+      "usage_count": 1,
+      "last_used_at": "2026-12-15T11:39:08.261Z"
+    },
+    {
+      "id": 34,
+      "entity_scope": "project",
+      "kind": "doc_category",
+      "label": "Completion & Handover",
+      "usage_count": 1,
+      "last_used_at": "2026-12-15T11:39:08.261Z"
+    },
+    {
+      "id": 35,
+      "entity_scope": "company",
+      "kind": "doc_name",
+      "label": "Certificate of Incorporation",
+      "usage_count": 1,
+      "last_used_at": "2026-12-15T11:39:08.261Z"
+    },
+    {
+      "id": 36,
+      "entity_scope": "company",
+      "kind": "doc_name",
+      "label": "MOA",
+      "usage_count": 1,
+      "last_used_at": "2026-12-15T11:39:08.261Z"
+    },
+    {
+      "id": 37,
+      "entity_scope": "company",
+      "kind": "doc_name",
+      "label": "AOA",
+      "usage_count": 1,
+      "last_used_at": "2026-12-15T11:39:08.261Z"
+    },
+    {
+      "id": 38,
+      "entity_scope": "company",
+      "kind": "doc_name",
+      "label": "Form XII",
+      "usage_count": 1,
+      "last_used_at": "2026-12-15T11:39:08.261Z"
+    },
+    {
+      "id": 39,
+      "entity_scope": "company",
+      "kind": "doc_name",
+      "label": "Schedule X",
+      "usage_count": 1,
+      "last_used_at": "2026-12-15T11:39:08.261Z"
+    },
+    {
+      "id": 40,
+      "entity_scope": "company",
+      "kind": "doc_name",
+      "label": "Audit Report",
+      "usage_count": 1,
+      "last_used_at": "2026-12-15T11:39:08.261Z"
+    },
+    {
+      "id": 41,
+      "entity_scope": "company",
+      "kind": "doc_name",
+      "label": "AGM Minutes",
+      "usage_count": 1,
+      "last_used_at": "2026-12-15T11:39:08.261Z"
+    },
+    {
+      "id": 42,
+      "entity_scope": "company",
+      "kind": "doc_name",
+      "label": "Monthly VAT Return",
+      "usage_count": 1,
+      "last_used_at": "2026-12-15T11:39:08.261Z"
+    },
+    {
+      "id": 43,
+      "entity_scope": "company",
+      "kind": "doc_name",
+      "label": "Corporate Tax Return",
+      "usage_count": 1,
+      "last_used_at": "2026-12-15T11:39:08.261Z"
+    },
+    {
+      "id": 44,
+      "entity_scope": "company",
+      "kind": "doc_name",
+      "label": "Trade License",
+      "usage_count": 1,
+      "last_used_at": "2026-12-15T11:39:08.261Z"
+    },
+    {
+      "id": 45,
+      "entity_scope": "company",
+      "kind": "doc_name",
+      "label": "eTIN Certificate",
+      "usage_count": 1,
+      "last_used_at": "2026-12-15T11:39:08.261Z"
+    },
+    {
+      "id": 46,
+      "entity_scope": "company",
+      "kind": "doc_name",
+      "label": "BIN Certificate",
+      "usage_count": 1,
+      "last_used_at": "2026-12-15T11:39:08.261Z"
+    },
+    {
+      "id": 47,
+      "entity_scope": "company",
+      "kind": "doc_name",
+      "label": "Bank Solvency Certificate",
+      "usage_count": 1,
+      "last_used_at": "2026-12-15T11:39:08.261Z"
+    },
+    {
+      "id": 48,
+      "entity_scope": "company",
+      "kind": "doc_category",
+      "label": "Company Registration",
+      "usage_count": 1,
+      "last_used_at": "2026-12-15T11:39:08.261Z"
+    },
+    {
+      "id": 49,
+      "entity_scope": "company",
+      "kind": "doc_category",
+      "label": "Tax / VAT Return",
+      "usage_count": 1,
+      "last_used_at": "2026-12-15T11:39:08.261Z"
+    },
+    {
+      "id": 50,
+      "entity_scope": "company",
+      "kind": "doc_category",
+      "label": "License & Renewal",
+      "usage_count": 1,
+      "last_used_at": "2026-12-15T11:39:08.261Z"
+    },
+    {
+      "id": 51,
+      "entity_scope": "company",
+      "kind": "doc_category",
+      "label": "Audit & AGM",
+      "usage_count": 1,
+      "last_used_at": "2026-12-15T11:39:08.261Z"
+    },
+    {
+      "id": 52,
+      "entity_scope": "company",
+      "kind": "doc_category",
+      "label": "Bank & Finance",
+      "usage_count": 1,
+      "last_used_at": "2026-12-15T11:39:08.261Z"
+    },
+    {
+      "id": 53,
+      "entity_scope": "instant",
+      "kind": "doc_name",
+      "label": "Desk Verification Slip",
+      "usage_count": 1,
+      "last_used_at": "2026-12-15T11:39:08.261Z"
+    },
+    {
+      "id": 54,
+      "entity_scope": "instant",
+      "kind": "doc_name",
+      "label": "Bank Pay Order Receipt",
+      "usage_count": 1,
+      "last_used_at": "2026-12-15T11:39:08.261Z"
+    },
+    {
+      "id": 55,
+      "entity_scope": "instant",
+      "kind": "doc_name",
+      "label": "Field Inspection Note",
+      "usage_count": 1,
+      "last_used_at": "2026-12-15T11:39:08.261Z"
+    },
+    {
+      "id": 56,
+      "entity_scope": "instant",
+      "kind": "doc_name",
+      "label": "Acknowledgment Receipt",
+      "usage_count": 1,
+      "last_used_at": "2026-12-15T11:39:08.261Z"
+    },
+    {
+      "id": 57,
+      "entity_scope": "instant",
+      "kind": "doc_category",
+      "label": "Verification & Slip",
+      "usage_count": 1,
+      "last_used_at": "2026-12-15T11:39:08.261Z"
+    },
+    {
+      "id": 58,
+      "entity_scope": "instant",
+      "kind": "doc_category",
+      "label": "Bank & Payment Receipt",
+      "usage_count": 1,
+      "last_used_at": "2026-12-15T11:39:08.261Z"
+    },
+    {
+      "id": 59,
+      "entity_scope": "instant",
+      "kind": "doc_category",
+      "label": "Field Note",
+      "usage_count": 1,
+      "last_used_at": "2026-12-15T11:39:08.261Z"
+    },
+    {
+      "id": 60,
+      "entity_scope": "general",
+      "kind": "doc_name",
+      "label": "Office Memo",
+      "usage_count": 1,
+      "last_used_at": "2026-12-15T11:39:08.261Z"
+    },
+    {
+      "id": 61,
+      "entity_scope": "general",
+      "kind": "doc_name",
+      "label": "Authorization Letter",
+      "usage_count": 1,
+      "last_used_at": "2026-12-15T11:39:08.261Z"
+    },
+    {
+      "id": 62,
+      "entity_scope": "general",
+      "kind": "doc_name",
+      "label": "Meeting Minutes",
+      "usage_count": 1,
+      "last_used_at": "2026-12-15T11:39:08.261Z"
+    },
+    {
+      "id": 63,
+      "entity_scope": "general",
+      "kind": "doc_name",
+      "label": "General Agreement",
+      "usage_count": 1,
+      "last_used_at": "2026-12-15T11:39:08.261Z"
+    },
+    {
+      "id": 64,
+      "entity_scope": "general",
+      "kind": "doc_category",
+      "label": "General Document",
+      "usage_count": 1,
+      "last_used_at": "2026-12-15T11:39:08.261Z"
+    },
+    {
+      "id": 65,
+      "entity_scope": "general",
+      "kind": "doc_category",
+      "label": "Correspondence",
+      "usage_count": 1,
+      "last_used_at": "2026-12-15T11:39:08.261Z"
+    },
+    {
+      "id": 66,
+      "entity_scope": "general",
+      "kind": "doc_category",
+      "label": "Agreement & Memo",
+      "usage_count": 1,
+      "last_used_at": "2026-12-15T11:39:08.261Z"
+    },
+    {
+      "id": 67,
+      "entity_scope": "project",
+      "kind": "doc_name",
+      "label": "PPA Signed Copy",
+      "usage_count": 1,
+      "last_used_at": "2026-12-15T11:39:28.080Z"
+    },
+    {
+      "id": 68,
+      "entity_scope": "project",
+      "kind": "doc_category",
+      "label": "Agreement",
+      "usage_count": 1,
+      "last_used_at": "2026-12-15T11:39:28.080Z"
+    }
+  ],
+  "legalSuggestions": [],
+  "auditLogs": [
+    {
+      "id": 34,
+      "created_at": "2026-12-15T12:04:00.553Z",
+      "module": "legal_dictionary",
+      "action": "delete",
+      "entity_type": "legal_suggestion",
+      "entity_id": "2",
+      "summary": "Deleted custom court_forum: E2E Special Tribunal",
+      "details_json": null
+    },
+    {
+      "id": 33,
+      "created_at": "2026-12-15T12:04:00.548Z",
+      "module": "legal_dictionary",
+      "action": "delete",
+      "entity_type": "legal_suggestion",
+      "entity_id": "1",
+      "summary": "Deleted custom case_prefix: E2E Fixed Appeal",
+      "details_json": null
+    },
+    {
+      "id": 32,
+      "created_at": "2026-12-15T12:04:00.545Z",
+      "module": "legal_dictionary",
+      "action": "delete",
+      "entity_type": "legal_suggestion",
+      "entity_id": "3",
+      "summary": "Deleted custom court_no: E2E Bench 9",
+      "details_json": null
+    },
+    {
+      "id": 31,
+      "created_at": "2026-12-15T12:04:00.541Z",
+      "module": "legal_dictionary",
+      "action": "delete",
+      "entity_type": "legal_suggestion",
+      "entity_id": "4",
+      "summary": "Deleted custom law_section: 99",
+      "details_json": null
+    },
+    {
+      "id": 30,
+      "created_at": "2026-12-15T12:04:00.532Z",
+      "module": "court_case",
+      "action": "delete",
+      "entity_type": "court_case",
+      "entity_id": "3",
+      "summary": "Deleted court case E2E Custom Appeal 99/2026 (Ref: REF-2612-001)",
+      "details_json": null
+    },
+    {
+      "id": 29,
+      "created_at": "2026-12-15T12:04:00.524Z",
+      "module": "document",
+      "action": "generate_docx_report",
+      "entity_type": "court_case",
+      "entity_id": "3",
+      "summary": "Generated DOCX report: REF-2612-001_E2E_Custom_Appeal_99_Case_Report_2026-12-15.docx",
+      "details_json": null
+    },
+    {
+      "id": 28,
+      "created_at": "2026-12-15T12:04:00.462Z",
+      "module": "document",
+      "action": "generate_pdf_report",
+      "entity_type": "court_case",
+      "entity_id": "3",
+      "summary": "Generated PDF report: REF-2612-001_E2E_Custom_Appeal_99_Case_Report_2026-12-15.pdf",
+      "details_json": null
+    },
+    {
+      "id": 27,
+      "created_at": "2026-12-15T12:04:00.383Z",
+      "module": "legal_dictionary",
+      "action": "update",
+      "entity_type": "legal_suggestion",
+      "entity_id": "1",
+      "summary": "Updated custom case_prefix: E2E Fixed Appeal",
+      "details_json": null
+    },
+    {
+      "id": 26,
+      "created_at": "2026-12-15T12:04:00.373Z",
+      "module": "court_case",
+      "action": "file_case",
+      "entity_type": "court_case",
+      "entity_id": "3",
+      "summary": "Filed Case E2E Custom Appeal 99/2026 on 15/12/2026 (Moved Upcoming -> In Progress, Advocate: Adv. Test)",
+      "details_json": null
+    },
+    {
+      "id": 25,
+      "created_at": "2026-12-15T12:04:00.357Z",
+      "module": "court_case",
+      "action": "create",
+      "entity_type": "court_case",
+      "entity_id": "3",
+      "summary": "Registered court case Pending Filing (Ref: REF-2612-001, Stage: upcoming)",
+      "details_json": null
+    },
+    {
+      "id": 24,
+      "created_at": "2026-12-15T11:39:28.462Z",
+      "module": "compliance",
+      "action": "delete_company",
+      "entity_type": "company",
+      "entity_id": "3",
+      "summary": "Deleted company CMP-2612-003: Khan Engineering",
+      "details_json": null
+    },
+    {
+      "id": 23,
+      "created_at": "2026-12-15T11:39:28.458Z",
+      "module": "compliance",
+      "action": "delete_company",
+      "entity_type": "company",
+      "entity_id": "2",
+      "summary": "Deleted company CMP-2612-002: Khan Traders",
+      "details_json": null
+    },
+    {
+      "id": 22,
+      "created_at": "2026-12-15T11:39:28.453Z",
+      "module": "compliance",
+      "action": "delete_company",
+      "entity_type": "company",
+      "entity_id": "1",
+      "summary": "Deleted company CMP-2612-001: Apex Power Ltd.",
+      "details_json": null
+    },
+    {
+      "id": 21,
+      "created_at": "2026-12-15T11:39:28.449Z",
+      "module": "court_case",
+      "action": "delete",
+      "entity_type": "court_case",
+      "entity_id": "2",
+      "summary": "Deleted court case CR 125/2026 (Ref: REF-2612-002)",
+      "details_json": null
+    },
+    {
+      "id": 20,
+      "created_at": "2026-12-15T11:39:28.438Z",
+      "module": "court_case",
+      "action": "delete",
+      "entity_type": "court_case",
+      "entity_id": "1",
+      "summary": "Deleted court case Metro Sessions 12/2026 (Ref: REF-2612-001)",
+      "details_json": null
+    },
+    {
+      "id": 19,
+      "created_at": "2026-12-15T11:39:28.430Z",
+      "module": "project",
+      "action": "delete",
+      "entity_type": "project",
+      "entity_id": "1",
+      "summary": "Deleted project PRJ-2612-001: Solar PPA Test",
+      "details_json": null
+    },
+    {
+      "id": 18,
+      "created_at": "2026-12-15T11:39:28.425Z",
+      "module": "document",
+      "action": "delete",
+      "entity_type": "document",
+      "entity_id": "1",
+      "summary": "Deleted document PPA_Signed_Copy_PRJ-2612-001_2026-12-15.txt",
+      "details_json": null
+    },
+    {
+      "id": 17,
+      "created_at": "2026-12-15T11:39:28.421Z",
+      "module": "document",
+      "action": "generate_docx_report",
+      "entity_type": "court_case",
+      "entity_id": "1",
+      "summary": "Generated DOCX report: REF-2612-001_Metro_Sessions_12_20_Case_Report_2026-12-15.docx",
+      "details_json": null
+    },
+    {
+      "id": 16,
+      "created_at": "2026-12-15T11:39:28.335Z",
+      "module": "document",
+      "action": "generate_pdf_report",
+      "entity_type": "project",
+      "entity_id": "1",
+      "summary": "Generated PDF report: PRJ-2612-001_Project_Report_2026-12-15.pdf",
+      "details_json": null
+    },
+    {
+      "id": 15,
+      "created_at": "2026-12-15T11:39:28.148Z",
+      "module": "compliance",
+      "action": "unified_tin_return",
+      "entity_type": "company",
+      "entity_id": "2,3",
+      "summary": "Updated merged Proprietor Tax Return for TIN 456789012345 across 2 firms (Khan Traders, Khan Engineering) -> Next due 30/11/2027",
+      "details_json": null
+    },
+    {
+      "id": 14,
+      "created_at": "2026-12-15T11:39:28.145Z",
+      "module": "compliance",
+      "action": "create_company",
+      "entity_type": "company",
+      "entity_id": "3",
+      "summary": "Registered proprietorship company CMP-2612-003: Khan Engineering",
+      "details_json": null
+    },
+    {
+      "id": 13,
+      "created_at": "2026-12-15T11:39:28.143Z",
+      "module": "compliance",
+      "action": "create_company",
+      "entity_type": "company",
+      "entity_id": "2",
+      "summary": "Registered proprietorship company CMP-2612-002: Khan Traders",
+      "details_json": null
+    },
+    {
+      "id": 12,
+      "created_at": "2026-12-15T11:39:28.140Z",
+      "module": "compliance",
+      "action": "create_company",
+      "entity_type": "company",
+      "entity_id": "1",
+      "summary": "Registered limited company CMP-2612-001: Apex Power Ltd.",
+      "details_json": null
+    },
+    {
+      "id": 11,
+      "created_at": "2026-12-15T11:39:28.137Z",
+      "module": "court_case",
+      "action": "create",
+      "entity_type": "court_case",
+      "entity_id": "2",
+      "summary": "Registered court case CR 125/2026 (Ref: REF-2612-002, Stage: in_progress)",
+      "details_json": null
+    },
+    {
+      "id": 10,
+      "created_at": "2026-12-15T11:39:28.133Z",
+      "module": "court_case",
+      "action": "create_case_task",
+      "entity_type": "court_case_task",
+      "entity_id": "1",
+      "summary": "Added urgent task to Case Metro Sessions 12/2026: File certified copy before Judge",
+      "details_json": null
+    },
+    {
+      "id": 9,
+      "created_at": "2026-12-15T11:39:28.130Z",
+      "module": "court_case",
+      "action": "update_higher_ref",
+      "entity_type": "court_case_higher_ref",
+      "entity_id": "1",
+      "summary": "Updated Crl Misc 440/2026: Stay=ad_interim_stay, Judge Wait Dates=2/2",
+      "details_json": null
+    },
+    {
+      "id": 8,
+      "created_at": "2026-12-15T11:39:28.125Z",
+      "module": "court_case",
+      "action": "update_higher_ref",
+      "entity_type": "court_case_higher_ref",
+      "entity_id": "1",
+      "summary": "Updated Crl Misc 440/2026: Stay=ad_interim_stay, Judge Wait Dates=1/2",
+      "details_json": null
+    },
+    {
+      "id": 7,
+      "created_at": "2026-12-15T11:39:28.121Z",
+      "module": "court_case",
+      "action": "add_higher_ref",
+      "entity_type": "court_case",
+      "entity_id": "1",
+      "summary": "Added HC_STAY_REF (Crl Misc 440/2026 @ High Court Division) for Case Metro Sessions 12/2026",
+      "details_json": null
+    },
+    {
+      "id": 6,
+      "created_at": "2026-12-15T11:39:28.093Z",
+      "module": "court_case",
+      "action": "transfer_court",
+      "entity_type": "court_case",
+      "entity_id": "1",
+      "summary": "Transferred Case GR 07/2026 (CMM Court-4) -> Metro Sessions 12/2026 (Metro Sessions Court-2) [Jurisdiction transfer]",
+      "details_json": null
+    },
+    {
+      "id": 5,
+      "created_at": "2026-12-15T11:39:28.090Z",
+      "module": "court_case",
+      "action": "convert_thana_to_gr",
+      "entity_type": "court_case",
+      "entity_id": "1",
+      "summary": "Converted Thana FIR (Mamla No 1) -> GR 07/2026 (CMM Court-4)",
+      "details_json": null
+    },
+    {
+      "id": 4,
+      "created_at": "2026-12-15T11:39:28.085Z",
+      "module": "court_case",
+      "action": "create",
+      "entity_type": "court_case",
+      "entity_id": "1",
+      "summary": "Registered court case Mamla No 1 (Ref: REF-2612-001, Stage: in_progress)",
+      "details_json": null
+    },
+    {
+      "id": 3,
+      "created_at": "2026-12-15T11:39:28.080Z",
+      "module": "document",
+      "action": "upload_and_optimize",
+      "entity_type": "document",
+      "entity_id": "1",
+      "summary": "Uploaded PPA_Signed_Copy_PRJ-2612-001_2026-12-15.txt (20B -> 20B, A4, none_fallback, fallback=false)",
+      "details_json": "{\"originalSizeBytes\":20,\"optimizedSizeBytes\":20,\"paperTarget\":\"A4\",\"mode\":\"none_fallback\",\"fallbackUsed\":false,\"duplicateDetected\":false}"
+    },
+    {
+      "id": 2,
+      "created_at": "2026-12-15T11:39:28.070Z",
+      "module": "project",
+      "action": "create_task",
+      "entity_type": "project_task",
+      "entity_id": "1",
+      "summary": "Added urgent task to Project PRJ-2612-001 (Seq #1, Date 15/12/2026): Submit signed PPA annexure urgently",
+      "details_json": null
+    },
+    {
+      "id": 1,
+      "created_at": "2026-12-15T11:39:28.062Z",
+      "module": "project",
+      "action": "create",
+      "entity_type": "project",
+      "entity_id": "1",
+      "summary": "Created project PRJ-2612-001: Solar PPA Test (High)",
+      "details_json": null
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "application": "Office Management",
+  "exportedAt": "2026-12-18T18:31:29.643Z",
+  "reason": "app_close",
+  "workspaceDir": "/app/applet/office_workspace",
+  "counts": {
+    "companies": 0,
+    "courtCases": 0,
+    "projects": 0,
+    "instantTasks": 0,
+    "documents": 0,
+    "documentsPresentOnDisk": 0,
+    "missingDocuments": 0
+  },
+  "missingFiles": []
+}

@@ -1,0 +1,16 @@
+{
+  "application": "Office Management",
+  "exportedAt": "2026-12-22T12:44:01.283Z",
+  "reason": "db_recovered",
+  "workspaceDir": "/app/applet/Office Management",
+  "counts": {
+    "companies": 0,
+    "courtCases": 0,
+    "projects": 1,
+    "instantTasks": 0,
+    "documents": 0,
+    "documentsPresentOnDisk": 0,
+    "missingDocuments": 0
+  },
+  "missingFiles": []
+}

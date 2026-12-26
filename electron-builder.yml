@@ -1,0 +1,51 @@
+appId: com.engrashiqkhan.officemanagement
+productName: Office Management
+copyright: Developed by Engr Ashiq Khan
+
+directories:
+  output: release
+
+npmRebuild: false
+
+files:
+  - electron/**/*
+  - dist/**/*
+  - dist-server/**/*
+  - package.json
+  - '!node_modules/**/*'
+  - '!src/**'
+  - '!server/**'
+  - '!data/**'
+  - '!office_workspace/**'
+  - '!Office Management/**'
+  - '!2026/**'
+  - '!release/**'
+  - '!.env'
+  - '!*.bat'
+  - '!*.md'
+
+asar: true
+asarUnpack:
+  - dist/**/*
+  - dist-server/**/*
+
+win:
+  signAndEditExecutable: false
+  verifyUpdateCodeSignature: false
+  target:
+    - target: nsis
+      arch:
+        - x64
+  artifactName: OfficeManagement-Setup-${version}.exe
+
+nsis:
+  oneClick: false
+  perMachine: false
+  allowElevation: true
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: Office Management
+  # CRITICAL: Never delete %APPDATA%\OfficeManagement or D:\...\Management on update or uninstall
+  deleteAppDataOnUninstall: false
+  runAfterFinish: true
